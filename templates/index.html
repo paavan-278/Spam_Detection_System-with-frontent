@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spam Shield</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <p class="eyebrow">Spam Email Detection</p>
+            <h1>Spam Shield Console</h1>
+          </div>
+        </div>
+        <div class="status-row">
+          <span id="api-status" class="status-pill neutral">API checking</span>
+          <span id="db-status" class="status-pill neutral">DB checking</span>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p class="eyebrow">AI Message Review</p>
+            <h2>Modern email screening for suspicious content.</h2>
+            <p>
+              Paste any email text, run the classifier, review the confidence,
+              and push corrective feedback back into the backend.
+            </p>
+          </div>
+          <div class="hero-metrics">
+            <article class="metric-card">
+              <span class="metric-label">Model Output</span>
+              <strong id="metric-label">Awaiting input</strong>
+              <span class="metric-subtext">Prediction state</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Confidence</span>
+              <strong id="metric-confidence">0%</strong>
+              <span class="metric-subtext">Current analysis</span>
+            </article>
+            <article class="metric-card">
+              <span class="metric-label">Pipeline</span>
+              <strong id="metric-pipeline">Ready</strong>
+              <span class="metric-subtext">Backend status</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="workspace-grid">
+          <section class="panel composer-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Composer</p>
+                <h3>Analyze email text</h3>
+              </div>
+              <div class="panel-mini">
+                <span id="char-count">0 chars</span>
+              </div>
+            </div>
+
+            <label class="field-label" for="message">Email message</label>
+            <textarea
+              id="message"
+              placeholder="Paste the full email body here. Include subject line, links, offers, or any suspicious language."
+            ></textarea>
+
+            <div class="quick-tips">
+              <span>Lottery claims</span>
+              <span>Urgent payment requests</span>
+              <span>Link-heavy promotions</span>
+            </div>
+
+            <div class="action-row">
+              <button id="analyze-btn" class="primary-btn" type="button">
+                Analyze Message
+              </button>
+              <button id="clear-btn" class="secondary-btn" type="button">
+                Clear
+              </button>
+            </div>
+          </section>
+
+          <section class="panel insight-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">Insights</p>
+                <h3>Prediction overview</h3>
+              </div>
+              <span id="result-badge" class="result-badge">Idle</span>
+            </div>
+
+            <div id="empty-state" class="empty-state">
+              <div class="empty-orb"></div>
+              <h4>No analysis yet</h4>
+              <p>
+                Run the classifier to see prediction details, confidence score,
+                and feedback actions.
+              </p>
+            </div>
+
+            <div id="result-card" class="result-card hidden">
+              <div class="score-ring-wrap">
+                <div class="score-ring">
+                  <svg viewBox="0 0 120 120" class="score-svg">
+                    <circle class="score-track" cx="60" cy="60" r="48"></circle>
+                    <circle
+                      id="score-progress"
+                      class="score-progress"
+                      cx="60"
+                      cy="60"
+                      r="48"
+                    ></circle>
+                  </svg>
+                  <div class="score-center">
+                    <span id="score-value">0%</span>
+                    <small>confidence</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="result-copy">
+                <h4 id="result-title">No result yet</h4>
+                <p id="result-detail"></p>
+              </div>
+
+              <div class="result-stats">
+                <article>
+                  <span>Spam probability</span>
+                  <strong id="spam-probability">0%</strong>
+                </article>
+                <article>
+                  <span>Decision</span>
+                  <strong id="decision-copy">Pending</strong>
+                </article>
+              </div>
+
+              <div class="signal-meter">
+                <div class="signal-header">
+                  <span>Risk intensity</span>
+                  <span id="result-confidence">0%</span>
+                </div>
+                <div class="meter-track">
+                  <div id="meter-fill" class="meter-fill"></div>
+                </div>
+              </div>
+
+              <div class="feedback-block">
+                <p class="field-label">Feedback</p>
+                <div class="feedback-actions">
+                  <button class="feedback-btn" data-label="0" type="button">
+                    Mark Ham
+                  </button>
+                  <button class="feedback-btn" data-label="1" type="button">
+                    Mark Spam
+                  </button>
+                  <button class="feedback-btn subtle" data-label="" type="button">
+                    Skip Save
+                  </button>
+                </div>
+                <p id="feedback-status" class="feedback-status"></p>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
